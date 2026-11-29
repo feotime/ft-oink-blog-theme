@@ -28,6 +28,10 @@ params:
     #   compact  无大标题，一行小字 = intro_identity——description
     home_intro: identity
     home_timeline: true
+    # 顶部导航「博客」菜单项（内容约定 menu identifier: blog）：
+    # 未配置 → 自动跟随 home_timeline（true 隐藏菜单项 / false 显示）；
+    # 显式 true / false 可强制覆盖。
+    # blog_menu: false
     # 身份行文案不设主题默认（每个站的人不一样）：站点可用 params.ui.intro_identity
     # 自定义；缺省时由顶层 params.copyright.authors 生成 "你好，我是 <authors>"，
     # 两者都缺省则回退站点标题。

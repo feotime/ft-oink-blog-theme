@@ -110,6 +110,7 @@ Theme defaults live in [hugo.yaml](hugo.yaml); site config keys win. The common 
 | `ui.intro_identity` | derived from `copyright.authors` | Identity line text used by identity/slogan/compact |
 | `ui.blog_section` | `post` | Section that holds the posts |
 | `ui.home_timeline` | `true` | Show the post timeline on the home page; `false` keeps the home to the intro block and auto-links the post list page |
+| `ui.blog_menu` | auto | Navbar「Blog」menu item: explicit `true`/`false` wins; unset follows `home_timeline` (hidden when the timeline is on the home page). Menu identifier convention: `blog` |
 | `ui.blog_index` / `blog_index_size` | `list` / `12` | `/post/` listing form and page size |
 | `ui.footer_style` | `slim` | Footer variant |
 | `ui.featured_image` | unset | Featured image mode: `banner / wash / hero` |

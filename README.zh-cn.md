@@ -111,6 +111,7 @@ hugo server
 | `ui.intro_identity` | 由 `copyright.authors` 生成 | 身份行文案（identity/slogan/compact 三种格局使用） |
 | `ui.blog_section` | `post` | 文章所在 section |
 | `ui.home_timeline` | `true` | 首页是否显示文章时间线；`false` 时首页只留简介区，并自动补文章列表页入口 |
+| `ui.blog_menu` | 自动 | 顶部导航「博客」菜单项：显式 `true`/`false` 优先；未配置时跟随 `home_timeline`（时间线在首页 → 隐藏）。菜单项 identifier 约定为 `blog` |
 | `ui.blog_index` / `blog_index_size` | `list` / `12` | `/post/` 区块列表形态与每页篇数 |
 | `ui.footer_style` | `slim` | 页脚形态 |
 | `ui.featured_image` | 未设置 | 题图模式：`banner / wash / hero` |
