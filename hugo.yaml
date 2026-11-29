@@ -28,6 +28,8 @@ params:
     #   compact  无大标题，一行小字 = intro_identity——description
     home_intro: identity
     home_timeline: true
+    # 顶部导航中间菜单区（归档/标签/关于/博客）：nav_menu: false 可整条隐藏
+    # （默认 true 显示；隐藏时右侧工具区自动贴右）。
     # 顶部导航「博客」菜单项（内容约定 menu identifier: blog）：
     # 未配置 → 自动跟随 home_timeline（true 隐藏菜单项 / false 显示）；
     # 显式 true / false 可强制覆盖。

@@ -4,11 +4,16 @@
      「博客」菜单项（menu identifier: blog）的显示可配置——
      params.ui.blog_menu 显式 true/false 优先；未配置时自动：
      home_timeline: true（时间线已在首页）→ 隐藏，false → 显示。
-     差异共三处：头部新增 $showBlogMenu 计算；两处菜单循环的
-     github 过滤条件扩展为同时跳过 blog（隐藏时）。 */ -}}
+     差异共四处：头部新增 $showBlogMenu 与 $navMenu 计算；两处菜单循环的
+     github 过滤条件扩展为同时跳过 blog（隐藏时）；中间菜单区的条目循环
+     受 params.ui.nav_menu（默认 true）控制——false 时整条菜单隐藏，
+     区块本身保留以维持网格布局。 */ -}}
 {{- $config := partialCached "shell/config.html" . .Site.Language.Lang -}}
 {{- $targets := partialCached "language-targets.html" . .Site.BaseURL .RelPermalink .Site.Language.Lang -}}
 {{- $localSearch := partial "shell/search-enabled.html" . -}}
+{{- $navMenu := partial "validate.html" (dict
+    "value" (partial "ui-param.html" (dict "page" . "key" "nav_menu"))
+    "kind" "bool" "fallback" true "key" "params.ui.nav_menu") -}}
 {{- $blogMenuCfg := partial "ui-param.html" (dict "page" . "key" "blog_menu") -}}
 {{- $showBlogMenu := true -}}
 {{- if ne (printf "%T" $blogMenuCfg) "<nil>" -}}
@@ -59,10 +64,12 @@
       {{- /* Center zone: the site's own content-driven menu entries, true-
            centered in the row by the grid. */ -}}
       <div class="td-nav-links td-nav-menu-zone">
+        {{- if $navMenu -}}
         {{- range $index, $entry := .Site.Menus.main -}}
           {{- if and (ne .Identifier "github") (or (ne .Identifier "blog") $showBlogMenu) -}}
             {{- partial "navbar-item.html" (dict "page" $ "entry" $entry "mode" "desktop" "index" $index) -}}
           {{- end -}}
+        {{- end }}
         {{- end }}
       </div>
 
