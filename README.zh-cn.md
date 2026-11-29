@@ -83,12 +83,12 @@ content/
 ├── about.md           # 关于页（menus.main 挂主导航）
 ├── archives.md        # 归档页：layout: archives + menus.main
 ├── tags/_index.md     # 标签导航：title + menus.main
-└── blog/
-    ├── _index.md      # /blog/ 时间线；cascade: type: blog / sidebar_enabled: false …
-    └── my-first-post.md   # /blog/my-first-post/
+└── post/
+    ├── _index.md      # /post/ 时间线 + cascade: type: blog / sidebar_enabled: false …
+    └── my-first-post.md   # /post/my-first-post/
 ```
 
-`blog/_index.md` 的完整 cascade 直接抄 [exampleSite/content/blog/_index.md](exampleSite/content/blog/_index.md)。跑起来：
+`post/_index.md` 的完整 cascade 直接抄 [exampleSite/content/post/_index.md](exampleSite/content/post/_index.md)。跑起来：
 
 ```bash
 hugo server
@@ -109,7 +109,8 @@ hugo server
 | `ui.dark_mode` | `true` | 暗色模式与切换按钮 |
 | `ui.home_intro` | `identity` | 首页简介区格局：`title`（站名大标题）/ `identity`（身份行大标题，推荐）/ `slogan`（description 大标题主张）/ `compact`（一行极简） |
 | `ui.intro_identity` | 由 `copyright.authors` 生成 | 身份行文案（identity/slogan/compact 三种格局使用） |
-| `ui.blog_section` | `blog` | 文章所在 section；时间线位于 `/blog/` |
+| `ui.blog_section` | `post` | 文章所在 section |
+| `ui.home_timeline` | `true` | 首页是否显示文章时间线；`false` 时首页只留简介区，并自动补文章列表页入口 |
 | `ui.blog_index` / `blog_index_size` | `list` / `12` | `/post/` 区块列表形态与每页篇数 |
 | `ui.footer_style` | `slim` | 页脚形态 |
 | `ui.featured_image` | 未设置 | 题图模式：`banner / wash / hero` |
@@ -124,7 +125,8 @@ hugo server
 
 1. **自定义首页**：`content/_index.md` 设 `home_html: true`，正文写任意 HTML 即整个首页
    （主题已开启 Goldmark `unsafe`）。导航、页脚、检索、暗色模式保留；内容区不限宽、
-   无默认排版。文章时间线位于 `/blog/`。
+   无默认排版。文章时间线默认显示在首页（`home_timeline: true`）；设为 `false` 时由
+   文章列表页（`/post/`）承载，首页简介区会自动补文章列表入口。
 2. **自定义 HTML 页面**：任意内容文件声明 `layout: custom`，正文原样输出在站点外壳内
    （保留导航 + 页脚），不限宽——见
    [exampleSite/content/custom-html-demo.md](exampleSite/content/custom-html-demo.md)。

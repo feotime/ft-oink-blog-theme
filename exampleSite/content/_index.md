@@ -9,7 +9,7 @@ home_html: true
   <h1>你好，我是 时空之极</h1>
   <p>记录技术、实践与生活。</p>
   <p class="ft-custom-links">
-    <a href="/blog/">进入博客</a>
+    <a href="/post/">进入博客</a>
     <a href="/archives/">全部归档</a>
     <a href="/about/">关于我</a>
   </p>

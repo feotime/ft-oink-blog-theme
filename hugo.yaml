@@ -27,14 +27,18 @@ params:
     #   slogan   description 做大标题主张，intro_identity 降为小字
     #   compact  无大标题，一行小字 = intro_identity——description
     home_intro: identity
+    home_timeline: true
     # 身份行文案不设主题默认（每个站的人不一样）：站点可用 params.ui.intro_identity
     # 自定义；缺省时由顶层 params.copyright.authors 生成 "你好，我是 <authors>"，
     # 两者都缺省则回退站点标题。
     # 文章所在 section；首页/归档/标签的时间线按 `where .Site.RegularPages "Type" "blog"` 取数，
     # 依赖 content/blog/_index.md 的 cascade type: blog（见 exampleSite/content）。
     # 首页可整体改为自定义 HTML：content/_index.md 设 home_html: true 后，
-    # 其正文（任意 HTML）即整个首页；时间线由 /blog/ 承载。
-    blog_section: blog
+    # 其正文（任意 HTML）即整个首页。
+    # 时间线位置（home_timeline）：true 显示在首页（默认，列表即首页）；
+    # false 时时间线由文章列表页（/post/，blog_section）承载，首页简介区
+    # 会自动补上文章列表入口。
+    blog_section: post
     blog_index: list
     blog_index_size: 12
     footer_style: slim

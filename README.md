@@ -82,12 +82,12 @@ content/
 ├── about.md           # about page (menus.main)
 ├── archives.md        # archive page: layout: archives + menus.main
 ├── tags/_index.md     # tag index: title + menus.main
-└── blog/
-    ├── _index.md      # /blog/ timeline; cascade: type: blog / sidebar_enabled: false …
-    └── my-first-post.md   # /blog/my-first-post/
+└── post/
+    ├── _index.md      # /post/ timeline + cascade: type: blog / sidebar_enabled: false …
+    └── my-first-post.md   # /post/my-first-post/
 ```
 
-Copy the full cascade from [exampleSite/content/blog/_index.md](exampleSite/content/blog/_index.md). Then:
+Copy the full cascade from [exampleSite/content/post/_index.md](exampleSite/content/post/_index.md). Then:
 
 ```bash
 hugo server
@@ -108,7 +108,8 @@ Theme defaults live in [hugo.yaml](hugo.yaml); site config keys win. The common 
 | `ui.dark_mode` | `true` | Dark mode + toggle |
 | `ui.home_intro` | `identity` | Home intro layout: `title` (site name as heading) / `identity` (greeting heading, recommended) / `slogan` (description as the heading) / `compact` (single quiet line) |
 | `ui.intro_identity` | derived from `copyright.authors` | Identity line text used by identity/slogan/compact |
-| `ui.blog_section` | `blog` | Section that holds the posts; the timeline lives at `/blog/` |
+| `ui.blog_section` | `post` | Section that holds the posts |
+| `ui.home_timeline` | `true` | Show the post timeline on the home page; `false` keeps the home to the intro block and auto-links the post list page |
 | `ui.blog_index` / `blog_index_size` | `list` / `12` | `/post/` listing form and page size |
 | `ui.footer_style` | `slim` | Footer variant |
 | `ui.featured_image` | unset | Featured image mode: `banner / wash / hero` |
@@ -123,7 +124,8 @@ Three ways to go beyond the stock blog pages — none require touching the theme
 1. **Custom home**: set `home_html: true` in `content/_index.md` and write the whole
    homepage as HTML in the file body (Goldmark `unsafe` is required, which the theme
    enables). The navbar, footer, search and dark mode stay; the content area is yours —
-   no width cap, no default typography. The post timeline lives at `/blog/`.
+   no width cap, no default typography. The post timeline lives on the blog section
+   page (`/post/` by default), or on the home page itself via `home_timeline: true`.
 2. **Custom HTML pages**: any content file with `layout: custom` renders its body as
    raw HTML inside the site shell (navbar + footer), unconstrained — see
    [exampleSite/content/custom-html-demo.md](exampleSite/content/custom-html-demo.md).

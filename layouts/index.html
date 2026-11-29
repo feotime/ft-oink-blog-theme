@@ -18,6 +18,13 @@
 {{- if not $identity -}}
   {{- with .Site.Params.copyright.authors }}{{ $identity = T "ft_identity_greeting" (dict "name" .) }}{{ end -}}
 {{- end -}}
+{{- /* 时间线位置：params.ui.home_timeline = true 时首页显示时间线（默认）；
+     false 时时间线由文章列表页（blog_section）承载，首页只留简介区，
+     并在链接区自动补上文章列表入口。 */ -}}
+{{- $homeTimeline := partial "validate.html" (dict
+    "value" (partial "ui-param.html" (dict "page" . "key" "home_timeline"))
+    "kind" "bool" "fallback" true "key" "params.ui.home_timeline") -}}
+{{- $blogSectionPath := partial "ui-param.html" (dict "page" . "key" "blog_section") -}}
 <!doctype html>
 <html{{ partial "shell/document-attrs.html" (dict "page" .) }}>
   <head>
@@ -56,11 +63,17 @@
               {{ with .OutputFormats.Get "rss" }}
               <a class="ft-intro__link" href="{{ .RelPermalink }}"><i class="fa-solid fa-rss" aria-hidden="true"></i>{{ T "ft_rss_subscribe" }}</a>
               {{ end }}
+              {{- /* 时间线不在首页时，补文章列表页入口。 */ -}}
+              {{ if not $homeTimeline -}}
+              {{ with site.GetPage (printf "/%s" $blogSectionPath) }}
+              <a class="ft-intro__link" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+              {{ end }}{{ end -}}
               {{ with site.GetPage "/archives" }}
               <a class="ft-intro__link" href="{{ .RelPermalink }}">{{ T "ft_all_archives" }}</a>
               {{ end }}
             </nav>
           </header>
+          {{ if $homeTimeline -}}
           {{- $blogPages := where .Site.RegularPages "Type" "blog" -}}
           {{- $size := partial "validate.html" (dict
               "value" (partial "ui-param.html" (dict "page" . "key" "blog_index_size"))
@@ -69,7 +82,8 @@
           {{ partial "ft/timeline.html" (dict "pages" $pager.Pages) }}
           <div class="ft-home__pagination">{{ partial "pagination.html" . }}</div>
         </div>
-        {{ end }}
+        {{ end -}}
+        {{ end -}}
       </main>
       {{ partial "footer.html" . }}
     </div>
