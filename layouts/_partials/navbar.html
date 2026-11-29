@@ -1,19 +1,19 @@
 {{- /* FT 主题覆盖：navbar.html（基于上游 v1.4.0 复制）。
 
      与上游的差异（升级上游时需对照回填）：
-     「博客」菜单项（menu identifier: blog）的显示可配置——
-     params.ui.blog_menu 显式 true/false 优先；未配置时自动：
-     home_timeline: true（时间线已在首页）→ 隐藏，false → 显示。
-     差异共四处：头部新增 $showBlogMenu 与 $navMenu 计算；两处菜单循环的
-     github 过滤条件扩展为同时跳过 blog（隐藏时）；中间菜单区的条目循环
-     受 params.ui.nav_menu（默认 true）控制——false 时整条菜单隐藏，
-     区块本身保留以维持网格布局。 */ -}}
+     1. 菜单条目来源可配置——params.ui.nav_menu 为条目 map 列表时，桌面菜单区
+        与 landing 抽屉按其渲染（经 ft/nav-menu-entries + ft/menu-item）；
+        未配置时回退到内容声明的 .Site.Menus.main。
+     2. 「博客」菜单项（menu identifier: blog）的显示可配置——
+        params.ui.blog_menu 显式 true/false 优先；未配置时自动：
+        home_timeline: true（时间线已在首页）→ 隐藏，false → 显示。
+     3. github 过滤条件扩展为同时跳过 blog（隐藏时）。
+
+     其余与上游逐字节一致。 */ -}}
 {{- $config := partialCached "shell/config.html" . .Site.Language.Lang -}}
 {{- $targets := partialCached "language-targets.html" . .Site.BaseURL .RelPermalink .Site.Language.Lang -}}
 {{- $localSearch := partial "shell/search-enabled.html" . -}}
-{{- $navMenu := partial "validate.html" (dict
-    "value" (partial "ui-param.html" (dict "page" . "key" "nav_menu"))
-    "kind" "bool" "fallback" true "key" "params.ui.nav_menu") -}}
+{{- $navMenuEntries := partial "ft/nav-menu-entries.html" . -}}
 {{- $blogMenuCfg := partial "ui-param.html" (dict "page" . "key" "blog_menu") -}}
 {{- $showBlogMenu := true -}}
 {{- if ne (printf "%T" $blogMenuCfg) "<nil>" -}}
@@ -61,10 +61,14 @@
         {{- end }}
       </a>
 
-      {{- /* Center zone: the site's own content-driven menu entries, true-
-           centered in the row by the grid. */ -}}
+      {{- /* FT 差异：菜单条目来源双通道——nav_menu 配置列表优先，
+           未配置回退 .Site.Menus.main 并按规则过滤（github / blog）。 */ -}}
       <div class="td-nav-links td-nav-menu-zone">
-        {{- if $navMenu -}}
+        {{- if $navMenuEntries -}}
+        {{- range $index, $item := $navMenuEntries -}}
+          {{- partial "ft/menu-item.html" (dict "page" $ "item" $item "index" $index "variant" "desktop") -}}
+        {{- end }}
+        {{- else -}}
         {{- range $index, $entry := .Site.Menus.main -}}
           {{- if and (ne .Identifier "github") (or (ne .Identifier "blog") $showBlogMenu) -}}
             {{- partial "navbar-item.html" (dict "page" $ "entry" $entry "mode" "desktop" "index" $index) -}}
@@ -151,6 +155,12 @@
 {{- if $landingSurface }}
 <div class="td-site-drawer d-print-none" id="td-landing-mobile-menu" data-td-landing-menu hidden>
   <nav aria-label="{{ T "ui_main_nav" }}">
+    {{- /* FT 差异：条目来源双通道（同桌面菜单区）。 */ -}}
+    {{- if $navMenuEntries -}}
+    {{- range $item := $navMenuEntries -}}
+      {{- partial "ft/menu-item.html" (dict "page" $ "item" $item "variant" "drawer") -}}
+    {{- end }}
+    {{- else -}}
     {{- range .Site.Menus.main }}
       {{- if and (ne .Identifier "github") (or (ne .Identifier "blog") $showBlogMenu) }}
         {{- partial "navbar-entry-link.html" (dict "page" $ "entry" . "class" "td-site-nav__menu-link" "region" "mobile") -}}
@@ -160,6 +170,7 @@
         </div>
         {{- end }}
       {{- end }}
+    {{- end }}
     {{- end }}
     {{- if $localSearch }}
     <button type="button" class="td-site-nav__menu-link td-site-nav__menu-link--button" data-td-shell-search-open data-td-landing-menu-dismiss

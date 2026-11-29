@@ -30,6 +30,9 @@ params:
     home_timeline: true
     # 顶部导航中间菜单区（归档/标签/关于/博客）：nav_menu: false 可整条隐藏
     # （默认 true 显示；隐藏时右侧工具区自动贴右）。
+    # 顶部导航菜单（整条可配置）：nav_menu 为条目 map 列表
+    # （identifier/name/pageRef/url/icon，顺序即展示顺序）时，导航按其渲染；
+    # 未配置时回退到内容 front matter 声明的菜单。
     # 顶部导航「博客」菜单项（内容约定 menu identifier: blog）：
     # 未配置 → 自动跟随 home_timeline（true 隐藏菜单项 / false 显示）；
     # 显式 true / false 可强制覆盖。

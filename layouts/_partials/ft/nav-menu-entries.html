@@ -1,0 +1,10 @@
+{{- /* FT：导航条目来源解析。
+     params.ui.nav_menu 为条目 map 列表（字段：identifier/name/pageRef/url/icon）
+     时返回该列表——导航按其渲染，顺序即展示顺序；
+     未配置时返回 false，调用方回退到内容声明的 .Site.Menus.main（现行规则，
+     「博客」项按 blog_menu / home_timeline 自动显隐）。 */ -}}
+{{- $entries := partial "ui-param.html" (dict "page" . "key" "nav_menu") -}}
+{{- if and (reflect.IsSlice $entries) (gt (len $entries) 0) -}}
+  {{- return $entries -}}
+{{- end -}}
+{{- return false -}}

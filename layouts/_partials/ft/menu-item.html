@@ -1,0 +1,37 @@
+{{- /* FT：渲染 params.ui.nav_menu 的一个条目（map 形式）。
+     variant: desktop（td-nav-links 内：图标 + 标签，<lg 自动收成图标）
+              drawer（landing 抽屉 / 移动菜单行）
+     字段：identifier（可选，约定 blog 为博客列表入口）、name（必填）、
+     pageRef（站内路径）、url（外链）、icon（可选 Font Awesome 类名，默认 fa-link）。
+     类结构与上游 navbar-entry-link 保持一致（含 active 态与外链标记）。 */ -}}
+{{- $page := .page -}}
+{{- $item := .item -}}
+{{- $variant := .variant | default "desktop" -}}
+{{- $name := $item.name | default $item.identifier | plainify -}}
+{{- $external := isset $item "url" -}}
+{{- $href := "" -}}
+{{- if $external -}}
+  {{- $href = index $item "url" -}}
+{{- else -}}
+  {{- with $item.pageRef }}{{ with site.GetPage . }}{{ $href = .RelPermalink }}{{ end }}{{ end -}}
+  {{- if not $href }}{{ $href = $item.pageRef | default "" }}{{ end -}}
+{{- end -}}
+{{- $icon := $item.icon | default "fa-link" -}}
+{{- $active := false -}}
+{{- if not $external -}}
+  {{- with site.GetPage ($item.pageRef | default "") -}}{{ $active = eq $page.RelPermalink .RelPermalink }}{{ end -}}
+{{- end -}}
+{{- if eq $variant "drawer" }}
+<a class="td-site-nav__menu-link{{ if $active }} active{{ end }}" href="{{ $href }}"{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }} aria-label="{{ $name }}">
+  <i class="fa-solid {{ $icon }}" aria-hidden="true"></i><span>{{ $name }}</span>
+</a>
+{{ else }}
+<a class="nav-link{{ if $active }} active{{ end }}" href="{{ $href }}"{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}
+  data-td-navbar-level="0" data-td-navbar-kind="link"{{ if not $external }} data-td-navbar-route{{ end }}
+  aria-label="{{ $name }}" data-td-navbar-region="desktop" data-td-navbar-label="{{ $name }}"
+  data-td-navbar-external="{{ if $external }}true{{ else }}false{{ end }}"{{ if $active }} aria-current="page"{{ end }}>
+  <i class="fa-solid {{ $icon }}" aria-hidden="true"></i>
+  <span class="td-navbar-entry__label">{{ $name }}</span>
+  {{- if $external }}<span class="td-navbar-entry__external">{{ partialCached "shell/icon.html" "external-link" "navbar-external-link" }}</span>{{ end -}}
+</a>
+{{- end }}
