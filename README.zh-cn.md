@@ -112,6 +112,7 @@ hugo server
 | `ui.blog_section` | `post` | 文章所在 section |
 | `ui.home_timeline` | `true` | 首页是否显示文章时间线；`false` 时首页只留简介区，并自动补文章列表页入口 |
 | `ui.nav_menu` | `true` | 顶部导航中间菜单区（归档/标签/关于/博客）：`false` 整条隐藏——右侧工具区（搜索 / 外观 / 移动端目录）保留并贴右 |
+| `ui.doc_enable` | `false` | 启用文档形态（`content/docs/`）：侧栏树、页内目录、自动「文档」导航项 |
 | `ui.blog_menu` | 自动 | 顶部导航「博客」菜单项：显式 `true`/`false` 优先；未配置时跟随 `home_timeline`（时间线在首页 → 隐藏）。菜单项 identifier 约定为 `blog` |
 | `ui.blog_index` / `blog_index_size` | `list` / `12` | `/post/` 区块列表形态与每页篇数 |
 | `ui.footer_style` | `slim` | 页脚形态 |
@@ -120,6 +121,13 @@ hugo server
 
 继承 OINK 的完整参数面（评论 giscus、分享、代码复制、图库等）见
 [OINK 文档](https://oink.pgsty.com/zh/)。
+
+## 文档形态（doc）
+
+`doc_enable: true` 在博客之外启用文档形态：建 `content/docs/`
+（`_index.md` + 按 `weight` 排序的文档页）即获得完整文档体验——侧栏树、
+页内目录、上下篇、检索；主题自动在顶部导航与首页简介链接注入「文档」入口。
+`blog_menu: false` 且不放博客内容即为纯文档站。见 [exampleSite/content/docs/](exampleSite/content/docs/)。
 
 ## 自定义首页与自定义页面
 

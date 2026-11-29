@@ -1,0 +1,14 @@
+{{- /* FT：解析「文档」导航入口。
+     params.ui.doc_enable: true、未用 nav_menu 自定义菜单、且存在 /docs 栏目时，
+     返回菜单条目 map（identifier: docs，名称取 docs 栏目标题）；否则 false。 */ -}}
+{{- $docEnable := partial "validate.html" (dict
+    "value" (partial "ui-param.html" (dict "page" . "key" "doc_enable"))
+    "kind" "bool" "fallback" false "key" "params.ui.doc_enable") -}}
+{{- $entries := partial "ft/nav-menu-entries.html" . -}}
+{{- $result := false -}}
+{{- if and $docEnable (not $entries) -}}
+  {{- with site.GetPage "/docs" -}}
+    {{- $result = dict "identifier" "docs" "name" (.LinkTitle | default .Title) "pageRef" "/docs/" -}}
+  {{- end -}}
+{{- end -}}
+{{- return $result -}}

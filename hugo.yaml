@@ -30,6 +30,11 @@ params:
     home_timeline: true
     # 顶部导航中间菜单区（归档/标签/关于/博客）：nav_menu: false 可整条隐藏
     # （默认 true 显示；隐藏时右侧工具区自动贴右）。
+    # 文档（doc）形态：doc_enable: true 启用（默认 false = 纯博客）。
+    # 启用后建 content/docs/（_index.md + 文档页）即可获得完整文档体验：
+    # 侧栏树、页内目录、上下篇、检索；主题自动注入「文档」导航项与
+    # 首页文档链接（nav_menu 自定义菜单时以配置为准，文档入口自行添加）。
+    doc_enable: false
     # 顶部导航菜单（整条可配置）：nav_menu 为条目 map 列表
     # （identifier/name/pageRef/url/icon，顺序即展示顺序）时，导航按其渲染；
     # 未配置时回退到内容 front matter 声明的菜单。

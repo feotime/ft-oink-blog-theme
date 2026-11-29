@@ -71,6 +71,10 @@
               {{ with site.GetPage "/archives" }}
               <a class="ft-intro__link" href="{{ .RelPermalink }}">{{ T "ft_all_archives" }}</a>
               {{ end }}
+              {{- /* doc_enable 启用时补「文档」链接（nav_menu 自定义时不重复注入）。 */ -}}
+              {{- with partial "ft/doc-entry.html" . }}
+              <a class="ft-intro__link" href="/docs/"><i class="fa-solid fa-book" aria-hidden="true"></i>{{ .name }}</a>
+              {{ end -}}
             </nav>
           </header>
           {{ if $homeTimeline -}}

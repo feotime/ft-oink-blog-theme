@@ -111,6 +111,7 @@ Theme defaults live in [hugo.yaml](hugo.yaml); site config keys win. The common 
 | `ui.blog_section` | `post` | Section that holds the posts |
 | `ui.home_timeline` | `true` | Show the post timeline on the home page; `false` keeps the home to the intro block and auto-links the post list page |
 | `ui.nav_menu` | `true` | The whole center nav menu (archives/tags/about/blog); `false` hides the entire bar — the utility zone (search / appearance / mobile TOC) stays and hugs the right edge |
+| `ui.doc_enable` | `false` | Enable the docs form (`content/docs/`): sidebar tree, per-page TOC, auto「文档」nav item |
 | `ui.blog_menu` | auto | Navbar「Blog」menu item: explicit `true`/`false` wins; unset follows `home_timeline` (hidden when the timeline is on the home page). Menu identifier convention: `blog` |
 | `ui.blog_index` / `blog_index_size` | `list` / `12` | `/post/` listing form and page size |
 | `ui.footer_style` | `slim` | Footer variant |
@@ -156,6 +157,15 @@ Three ways to go beyond the stock blog pages — none require touching the theme
 
    Alternatively keep section data in `data/landing/<key>.yaml` (`sections: [hero, cards]`
    plus sibling `hero:` / `cards:` keys) and reference it with `landing: <key>`.
+
+## Docs mode
+
+`doc_enable: true` adds a docs form alongside the blog: create `content/docs/`
+(`_index.md` plus pages ordered by `weight`) and you get the full docs
+experience — sidebar tree, per-page TOC, prev/next pager, search — with a
+「文档」item auto-injected into the navbar and the home intro links.
+`blog_menu: false` and no blog content gives you a docs-only site.
+See [exampleSite/content/docs/](exampleSite/content/docs/).
 
 ## Customization
 

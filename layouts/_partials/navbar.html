@@ -8,6 +8,8 @@
         params.ui.blog_menu 显式 true/false 优先；未配置时自动：
         home_timeline: true（时间线已在首页）→ 隐藏，false → 显示。
      3. github 过滤条件扩展为同时跳过 blog（隐藏时）。
+     4. doc_enable: true 且未配置 nav_menu 时，自动注入「文档」菜单项
+        （ft/doc-entry 解析，指向 /docs/）。
 
      其余与上游逐字节一致。 */ -}}
 {{- $config := partialCached "shell/config.html" . .Site.Language.Lang -}}
@@ -74,6 +76,10 @@
             {{- partial "navbar-item.html" (dict "page" $ "entry" $entry "mode" "desktop" "index" $index) -}}
           {{- end -}}
         {{- end }}
+        {{- /* FT 差异：doc_enable 启用时自动注入「文档」菜单项。 */ -}}
+        {{- with partial "ft/doc-entry.html" . -}}
+          {{- partial "ft/menu-item.html" (dict "page" $ "item" . "variant" "desktop") -}}
+        {{- end -}}
         {{- end }}
       </div>
 
@@ -170,6 +176,10 @@
         </div>
         {{- end }}
       {{- end }}
+    {{- end }}
+    {{- /* FT 差异：doc_enable 启用时自动注入「文档」菜单项。 */ -}}
+    {{- with partial "ft/doc-entry.html" . }}
+      {{- partial "ft/menu-item.html" (dict "page" $ "item" . "variant" "drawer") -}}
     {{- end }}
     {{- end }}
     {{- if $localSearch }}

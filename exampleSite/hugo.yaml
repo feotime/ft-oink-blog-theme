@@ -47,6 +47,9 @@ params:
     authors: FT
     from_year: 2026
   footer_center_info: ''
+  ui:
+    # 演示 doc+blog 组合形态：文档区位于 /docs/
+    doc_enable: true
 
 module:
   imports:
